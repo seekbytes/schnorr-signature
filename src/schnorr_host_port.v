@@ -14,6 +14,7 @@ module schnorr_host_port (
     input wire [1:0] byte_index,
 
     input wire busy,
+    input wire done,
     input wire signature_begins,
 
     input   wire    write_enable,
@@ -62,10 +63,11 @@ module schnorr_host_port (
 
     wire [7:0] head_to_read = read_select ? r_head : k_head;
 
+    wire capture_read_byte = done && (byte_index == read_byte_index);
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) read_byte <= 8'd0;
-        else if (byte_index == read_byte_index) read_byte <= head_to_read;
+        else if (capture_read_byte) read_byte <= head_to_read;
     end
 
 endmodule

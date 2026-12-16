@@ -79,6 +79,7 @@ module schnorr (
         .rst_n(rst_n),
         .byte_index(byte_index),
         .busy(busy),
+        .done(done),
         .signature_begins(signature_begins),
         .write_enable(write_enable),
         .write_select(write_select),
